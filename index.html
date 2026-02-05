@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARAAM | آرام - Official Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="announcement-bar" class="announcement">
+        <span>Welcome to Araam!</span>
+    </div>
+
+    <div id="login-page" class="login-overlay">
+        <div class="login-box">
+            <h1 style="color:#c5a059; font-size: 3.5rem;">آرام</h1>
+            <p style="margin-bottom: 20px; letter-spacing: 3px; font-size: 12px;">STREETWEAR</p>
+            <input type="password" id="pass-input" placeholder="Password (Optional)">
+            <button onclick="checkLogin()">ENTER SITE</button>
+        </div>
+    </div>
+
+    <div id="main-site" style="display:none;">
+        <nav>
+            <div class="nav-container">
+                <img src="logo.png" class="logo" alt="ARAAM">
+                <div class="nav-right">
+                    <button id="admin-btn" style="display:none;" onclick="showAdminPanel()">🛠 ADMIN</button>
+                    <div class="cart-icon" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="products">
+            <div class="section-header" style="text-align:center; padding: 40px 0;">
+                <h1 style="font-size: 3rem;">آرام</h1>
+                <p style="letter-spacing: 2px; color: #666;">Modern Streetwear. Cultural Roots.</p>
+            </div>
+            <div id="product-list" class="product-grid"></div>
+        </main>
+
+        <footer>
+            <img src="logo.png" class="footer-logo" style="height:40px; margin-bottom:10px;">
+            <p>&copy; 2026 ARAAM (آرام). All Rights Reserved.</p>
+            <div class="footer-credits">
+                <p>For inquiries: <a href="mailto:araambusiness@gmail.com" class="footer-link">araambusiness@gmail.com</a></p>
+                <p style="margin-top: 15px;">Clothing designed by Rayyan Khan</p>
+                <p>Website developed by Atif Sajjad Khan</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()" style="border:none; background:none; font-size:24px;">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <div id="cart-math" style="font-size: 13px; margin-bottom: 10px; color: #666;"></div>
+            <p style="font-weight:bold; margin-bottom:15px; font-size: 1.2rem;">Total: Rs. <span id="cart-total">0</span></p>
+            <button class="main-checkout-btn" onclick="showCheckoutForm()">GO TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <h2>Shipping & Payment</h2>
+            <p style="font-size: 12px; color: #e63946; margin-bottom: 15px;">Note: Rs. 150 flat shipping fee applies.</p>
+            <form id="order-form" action="https://formspree.io/f/xdaanllw" method="POST">
+                <input type="hidden" name="Order_Details" id="order-details-input">
+                <input type="text" name="name" required placeholder="Full Name">
+                <input type="tel" name="phone" required placeholder="Phone Number">
+                <textarea name="address" required placeholder="Full Home Address"></textarea>
+                <select id="pay-method" name="Payment_Method" onchange="togglePaymentInfo()" required>
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="EasyPaisa">EasyPaisa</option>
+                    <option value="JazzCash">JazzCash</option>
+                </select>
+                <div id="online-details" style="display:none; background:#f9f9f9; padding:15px; border:1px dashed #c5a059; margin-top:10px;">
+                    <p><strong>Account Name:</strong> ARAAM Store</p>
+                    <div style="margin: 10px 0;">
+                        <span id="payment-acc-number" style="font-weight:bold;">03451234567</span>
+                        <button type="button" onclick="copyAccount()" class="copy-small-btn">Copy</button>
+                    </div>
+                    <input type="text" name="TID" placeholder="Transaction ID">
+                </div>
+                <button type="submit" class="submit-order">CONFIRM ORDER</button>
+                <button type="button" class="cancel-btn" onclick="closeModal()">Back</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2>Admin Dashboard</h2>
+                <button onclick="closeAdmin()" style="border:none; font-size:20px;">✕</button>
+            </div>
+            <div id="admin-price-list"></div>
+            <h3 style="margin-top:20px;">Recent Orders</h3>
+            <div class="table-wrapper">
+                <table id="orders-table" style="width:100%; border-collapse: collapse; margin-top:10px;">
+                    <thead>
+                        <tr style="background:#f4f4f4; text-align:left;">
+                            <th style="padding:10px; border:1px solid #ddd;">Customer</th>
+                            <th style="padding:10px; border:1px solid #ddd;">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

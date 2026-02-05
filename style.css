@@ -1,0 +1,23 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica', sans-serif; }
+.announcement { background: #111; color: #fff; text-align: center; padding: 10px; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.login-overlay { position: fixed; inset: 0; background: #fff; z-index: 5000; display: flex; align-items: center; justify-content: center; }
+.login-box { text-align: center; width: 300px; }
+.login-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; text-align: center; border-radius: 4px; }
+.login-box button, .atc-btn, .main-checkout-btn, .submit-order { background: #111; color: #fff; border: none; padding: 14px; width: 100%; font-weight: bold; cursor: pointer; border-radius: 4px; }
+.buy-now-btn { background: #fff; color: #111; border: 1px solid #111; padding: 12px; width: 100%; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 11px; margin-top: 5px; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; border-bottom: 1px solid #eee; background: #fff; position: sticky; top: 0; z-index: 100; }
+.logo { height: 35px; }
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; }
+.product-card { border: 1px solid #eee; padding: 15px; text-align: center; border-radius: 8px; }
+.product-card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; border-radius: 4px; }
+.price-text { color: #c5a059; font-weight: bold; margin-bottom: 10px; }
+.product-card select { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #eee; border-radius: 4px; }
+.sidebar { position: fixed; right: -320px; top: 0; width: 320px; height: 100%; background: #fff; transition: 0.3s; padding: 25px; z-index: 1000; box-shadow: -5px 0 25px rgba(0,0,0,0.1); }
+.sidebar.active { right: 0; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 10px; }
+.modal-content { background: #fff; padding: 25px; width: 100%; max-width: 500px; border-radius: 12px; max-height: 90vh; overflow-y: auto; }
+footer { text-align: center; padding: 50px 0; border-top: 1px solid #eee; margin-top: 50px; }
+.footer-credits { margin-top: 20px; font-size: 11px; color: #777; }
+.footer-link { color: #c5a059; text-decoration: none; font-weight: bold; }
+form input, form textarea, form select { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 4px; }
+.copy-small-btn { padding: 4px 8px; font-size: 10px; cursor: pointer; }
